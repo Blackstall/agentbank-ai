@@ -138,7 +138,7 @@ export function ApprovalPanel({ run, onDecide, busy }: { run: RunInfo; onDecide:
   }
   if (run.status !== "awaiting_approval") return null;
   return (
-    <div className="card" style={{ borderColor: "#e8c98e" }}>
+    <div className="card" style={{ borderColor: "#E2CFA8" }}>
       <div className="card-h" style={{ background: "var(--warn-soft)" }}>
         <h2>Human approval required</h2>
         <span className="small muted">The workflow is paused. Nothing happens until a person decides.</span>

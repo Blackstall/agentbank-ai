@@ -92,7 +92,7 @@ export function AgentGraph({ g }: { g: GraphState }) {
       <svg viewBox={`0 0 ${W} 250`}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#92560a" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#8A5A12" />
           </marker>
         </defs>
         {WORKERS.map((w, i) => (
@@ -107,7 +107,7 @@ export function AgentGraph({ g }: { g: GraphState }) {
           markerEnd="url(#arrow)"
           d={`M${xs[iRev]},${y + nodeH / 2} C${xs[iRev]},${y + 62} ${xs[iSum]},${y + 62} ${xs[iSum]},${y + nodeH / 2 + 2}`}
         />
-        <text x={(xs[iRev] + xs[iSum]) / 2} y={y + 66} textAnchor="middle" fontSize="11" fill="#92560a">
+        <text x={(xs[iRev] + xs[iSum]) / 2} y={y + 66} textAnchor="middle" fontSize="11" fill="#8A5A12">
           revise{g.revisions ? ` ×${g.revisions}` : ""}
         </text>
         <g className={cls("orchestrator")}>

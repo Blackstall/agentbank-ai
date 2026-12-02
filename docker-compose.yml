@@ -1,0 +1,26 @@
+# Local stack: the app, plus an optional Ollama container for the LLM writer.
+#   docker compose up --build                 # template writer (no LLM)
+#   docker compose --profile llm up --build   # with Ollama; then: docker compose exec ollama ollama pull llama3.2:3b
+services:
+  agentbank:
+    build: .
+    image: agentbank-ai
+    ports: ["8000:8000"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+    volumes:
+      - agentbank-state:/tmp/agentbank-state
+  ollama:
+    image: ollama/ollama:0.5.7
+    profiles: ["llm"]
+    ports: ["11434:11434"]
+    volumes:
+      - ollama:/root/.ollama
+volumes:
+  agentbank-state:
+  ollama:

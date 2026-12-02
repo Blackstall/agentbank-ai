@@ -1,0 +1,246 @@
+[
+ {
+  "case_id": "CASE-001",
+  "case_type": "mule",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "group trip, share=0.75"
+ },
+ {
+  "case_id": "CASE-002",
+  "case_type": "account_takeover",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "BALANCE_DRAIN",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "reset=True foreign=False shared=False"
+ },
+ {
+  "case_id": "CASE-003",
+  "case_type": "card_dispute",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "CARD_NEW_DEVICE",
+   "CARD_NEW_MERCHANTS"
+  ],
+  "note": "n=2 country=MY"
+ },
+ {
+  "case_id": "CASE-004",
+  "case_type": "dormant_reactivation",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "pass-through after reactivation"
+ },
+ {
+  "case_id": "CASE-005",
+  "case_type": "large_outbound",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "large payment to established payee"
+ },
+ {
+  "case_id": "CASE-006",
+  "case_type": "card_dispute",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "CARD_FOREIGN",
+   "CARD_NEW_DEVICE",
+   "CARD_NEW_MERCHANTS",
+   "CARD_RAPID_SERIES"
+  ],
+  "note": "n=3 country=PH"
+ },
+ {
+  "case_id": "CASE-007",
+  "case_type": "mule",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "MANY_INBOUND_SOURCES",
+   "NEW_BENEFICIARY",
+   "PROFILE_MISMATCH",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "inbound=11 share=0.93 delay=17h shared=False"
+ },
+ {
+  "case_id": "CASE-008",
+  "case_type": "dormant_reactivation",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "NEW_DEVICE"
+  ],
+  "note": "online reactivation, moderate activity"
+ },
+ {
+  "case_id": "CASE-009",
+  "case_type": "dormant_reactivation",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "pass-through after reactivation"
+ },
+ {
+  "case_id": "CASE-010",
+  "case_type": "dormant_reactivation",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "BRANCH_VERIFIED",
+   "DORMANT_REACTIVATION"
+  ],
+  "note": "customer returned via branch, salary resumed"
+ },
+ {
+  "case_id": "CASE-011",
+  "case_type": "large_outbound",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "beneficiary added 17h before payment"
+ },
+ {
+  "case_id": "CASE-012",
+  "case_type": "large_outbound",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY"
+  ],
+  "note": "beneficiary added 10h before payment"
+ },
+ {
+  "case_id": "CASE-013",
+  "case_type": "mule",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "ESTABLISHED_INBOUND_PATTERN",
+   "MANY_INBOUND_SOURCES"
+  ],
+  "note": "home business seasonal orders"
+ },
+ {
+  "case_id": "CASE-014",
+  "case_type": "card_dispute",
+  "variant": "benign",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "CASE-015",
+  "case_type": "account_takeover",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "NEW_DEVICE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "new phone, payments to known payees"
+ },
+ {
+  "case_id": "CASE-016",
+  "case_type": "card_dispute",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_NEW_MERCHANTS",
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "CASE-017",
+  "case_type": "mule",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "MANY_INBOUND_SOURCES",
+   "NEW_BENEFICIARY",
+   "PROFILE_MISMATCH",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "inbound=13 share=0.85 delay=7h shared=False"
+ },
+ {
+  "case_id": "CASE-018",
+  "case_type": "account_takeover",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "BALANCE_DRAIN",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "FOREIGN_LOGIN",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "reset=True foreign=True shared=False"
+ },
+ {
+  "case_id": "CASE-019",
+  "case_type": "large_outbound",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "FIRST_PAYMENT_TO_PAYEE"
+  ],
+  "note": "new payee added days earlier, usual device"
+ },
+ {
+  "case_id": "CASE-020",
+  "case_type": "account_takeover",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY"
+  ],
+  "note": "device registered days earlier"
+ }
+]

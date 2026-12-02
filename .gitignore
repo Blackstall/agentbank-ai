@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+data/*.db
+data/state/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo

@@ -1,0 +1,355 @@
+[
+ {
+  "case_id": "XCASE-001",
+  "case_type": "card_dispute",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_NEW_MERCHANTS",
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "XCASE-002",
+  "case_type": "mule",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "MANY_INBOUND_SOURCES",
+   "NEW_BENEFICIARY",
+   "PROFILE_MISMATCH",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "inbound=16 share=0.94 delay=4h shared=False"
+ },
+ {
+  "case_id": "XCASE-003",
+  "case_type": "account_takeover",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "NEW_DEVICE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "new phone, payments to known payees"
+ },
+ {
+  "case_id": "XCASE-004",
+  "case_type": "card_dispute",
+  "variant": "benign",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "XCASE-005",
+  "case_type": "dormant_reactivation",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "BRANCH_VERIFIED",
+   "DORMANT_REACTIVATION"
+  ],
+  "note": "customer returned via branch, salary resumed"
+ },
+ {
+  "case_id": "XCASE-006",
+  "case_type": "large_outbound",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "beneficiary added 23h before payment"
+ },
+ {
+  "case_id": "XCASE-007",
+  "case_type": "large_outbound",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "large payment to established payee"
+ },
+ {
+  "case_id": "XCASE-008",
+  "case_type": "account_takeover",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "BALANCE_DRAIN",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "FOREIGN_LOGIN",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "reset=True foreign=True shared=False"
+ },
+ {
+  "case_id": "XCASE-009",
+  "case_type": "mule",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "ESTABLISHED_INBOUND_PATTERN",
+   "MANY_INBOUND_SOURCES"
+  ],
+  "note": "home business seasonal orders"
+ },
+ {
+  "case_id": "XCASE-010",
+  "case_type": "dormant_reactivation",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "pass-through after reactivation"
+ },
+ {
+  "case_id": "XCASE-011",
+  "case_type": "mule",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "group trip, share=0.79"
+ },
+ {
+  "case_id": "XCASE-012",
+  "case_type": "card_dispute",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "CARD_NEW_DEVICE",
+   "CARD_NEW_MERCHANTS",
+   "CARD_RAPID_SERIES"
+  ],
+  "note": "n=5 country=MY"
+ },
+ {
+  "case_id": "XCASE-013",
+  "case_type": "account_takeover",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "NEW_DEVICE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "new phone, payments to known payees"
+ },
+ {
+  "case_id": "XCASE-014",
+  "case_type": "large_outbound",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY"
+  ],
+  "note": "beneficiary added 28h before payment"
+ },
+ {
+  "case_id": "XCASE-015",
+  "case_type": "large_outbound",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "FIRST_PAYMENT_TO_PAYEE"
+  ],
+  "note": "new payee added days earlier, usual device"
+ },
+ {
+  "case_id": "XCASE-016",
+  "case_type": "mule",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "group trip, share=0.72"
+ },
+ {
+  "case_id": "XCASE-017",
+  "case_type": "large_outbound",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "FIRST_PAYMENT_TO_PAYEE"
+  ],
+  "note": "new payee added days earlier, usual device"
+ },
+ {
+  "case_id": "XCASE-018",
+  "case_type": "dormant_reactivation",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE",
+   "RAPID_PASS_THROUGH"
+  ],
+  "note": "pass-through after reactivation"
+ },
+ {
+  "case_id": "XCASE-019",
+  "case_type": "account_takeover",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY"
+  ],
+  "note": "device registered days earlier"
+ },
+ {
+  "case_id": "XCASE-020",
+  "case_type": "account_takeover",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "NEW_BENEFICIARY"
+  ],
+  "note": "device registered days earlier"
+ },
+ {
+  "case_id": "XCASE-021",
+  "case_type": "mule",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "FIRST_PAYMENT_TO_PAYEE",
+   "MANY_INBOUND_SOURCES",
+   "NEW_BENEFICIARY",
+   "PROFILE_MISMATCH"
+  ],
+  "note": "inbound=13 share=0.62 delay=78h shared=False"
+ },
+ {
+  "case_id": "XCASE-022",
+  "case_type": "large_outbound",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "RECURRING_COUNTERPARTY"
+  ],
+  "note": "large payment to established payee"
+ },
+ {
+  "case_id": "XCASE-023",
+  "case_type": "account_takeover",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "AMT_SPIKE",
+   "BALANCE_DRAIN",
+   "CREDENTIAL_CHANGE",
+   "FIRST_PAYMENT_TO_PAYEE",
+   "FOREIGN_LOGIN",
+   "NEW_BENEFICIARY",
+   "NEW_DEVICE"
+  ],
+  "note": "reset=True foreign=True shared=True (collector used by one customer only)"
+ },
+ {
+  "case_id": "XCASE-024",
+  "case_type": "dormant_reactivation",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "NEW_DEVICE"
+  ],
+  "note": "online reactivation, moderate activity"
+ },
+ {
+  "case_id": "XCASE-025",
+  "case_type": "card_dispute",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_NEW_MERCHANTS",
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "XCASE-026",
+  "case_type": "mule",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "ESTABLISHED_INBOUND_PATTERN",
+   "MANY_INBOUND_SOURCES"
+  ],
+  "note": "home business seasonal orders"
+ },
+ {
+  "case_id": "XCASE-027",
+  "case_type": "card_dispute",
+  "variant": "positive",
+  "expected_disposition": "ESCALATE",
+  "expected_indicators": [
+   "CARD_FOREIGN",
+   "CARD_NEW_DEVICE",
+   "CARD_NEW_MERCHANTS",
+   "CARD_RAPID_SERIES"
+  ],
+  "note": "n=3 country=PH"
+ },
+ {
+  "case_id": "XCASE-028",
+  "case_type": "dormant_reactivation",
+  "variant": "borderline",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "DORMANT_REACTIVATION",
+   "NEW_DEVICE"
+  ],
+  "note": "online reactivation, moderate activity"
+ },
+ {
+  "case_id": "XCASE-029",
+  "case_type": "card_dispute",
+  "variant": "benign",
+  "expected_disposition": "REQUEST_INFORMATION",
+  "expected_indicators": [
+   "CARD_USUAL_DEVICE"
+  ],
+  "note": "customer's usual device"
+ },
+ {
+  "case_id": "XCASE-030",
+  "case_type": "dormant_reactivation",
+  "variant": "benign",
+  "expected_disposition": "CLOSE_NO_CONCERN",
+  "expected_indicators": [
+   "BRANCH_VERIFIED",
+   "DORMANT_REACTIVATION"
+  ],
+  "note": "customer returned via branch, salary resumed"
+ }
+]

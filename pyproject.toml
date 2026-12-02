@@ -1,0 +1,22 @@
+[project]
+name = "agentbank-ai"
+version = "1.0.0"
+description = "Agentic banking investigation assistant on synthetic data (portfolio project)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 150
+target-version = "py312"
+extend-exclude = [".venv", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E731", "E501"]  # long lines: formatter wraps code; long strings stay readable
+
+[tool.ruff.lint.per-file-ignores]
+"eval/*.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

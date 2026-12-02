@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+
+  evaluation:
+    name: held-out evaluation reproduces
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m agentbank.data_gen
+      - run: python eval/run_eval.py --set test --writer template --out-dir /tmp/fresh
+        env:
+          LLM_PROVIDER: none
+      - run: python scripts/compare_eval.py eval/results/test_template.json /tmp/fresh/test_template.json
+
+  docker:
+    name: docker end-to-end (run, approve)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t agentbank-ai .
+      - run: docker run -d --name ab -p 8000:8000 -e LLM_PROVIDER=none agentbank-ai
+      - name: Wait for health
+        run: |
+          for i in $(seq 1 40); do curl -fs localhost:8000/api/health && exit 0; sleep 2; done
+          docker logs ab; exit 1
+      - name: Run a case to human approval, approve it, check the audit log
+        run: |
+          set -e
+          RUN=$(curl -fs -X POST localhost:8000/api/cases/CASE-002/runs -H 'content-type: application/json' -d '{"writer":"template"}' | python -c "import sys,json;print(json.load(sys.stdin)['run_id'])")
+          for i in $(seq 1 30); do
+            S=$(curl -fs localhost:8000/api/runs/$RUN | python -c "import sys,json;print(json.load(sys.stdin)['run']['status'])")
+            [ "$S" = "awaiting_approval" ] && break; sleep 1
+          done
+          echo "status: $S"; [ "$S" = "awaiting_approval" ]
+          curl -fs -X POST localhost:8000/api/runs/$RUN/decision -H 'content-type: application/json' -d '{"decision":"approve","reviewer":"CI"}'
+          for i in $(seq 1 20); do
+            S=$(curl -fs localhost:8000/api/runs/$RUN | python -c "import sys,json;print(json.load(sys.stdin)['run']['status'])")
+            [ "$S" = "approved" ] && break; sleep 1
+          done
+          echo "status: $S"; [ "$S" = "approved" ]
+          curl -fs localhost:8000/api/audit | python -c "import sys,json;a=json.load(sys.stdin);assert a and a[0]['decision']=='approve';print('audit ok')"
+          curl -fs localhost:8000/ | grep -q '<div id="root">'
+          docker stats --no-stream --format '{{.MemUsage}}' ab

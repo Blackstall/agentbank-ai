@@ -1,0 +1,17 @@
+# Render Blueprint: one free Docker web service (API + agents + React UI).
+# Without OPENAI_API_KEY the Case Summary agent uses its template writer; everything else is identical.
+services:
+  - type: web
+    name: agentbank-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: auto
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

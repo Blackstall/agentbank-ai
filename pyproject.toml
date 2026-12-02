@@ -19,4 +19,5 @@ ignore = ["B008", "E731", "E501"]  # long lines: formatter wraps code; long stri
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 filterwarnings = ["ignore::DeprecationWarning"]
